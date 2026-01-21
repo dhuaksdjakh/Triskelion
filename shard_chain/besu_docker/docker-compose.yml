@@ -1,0 +1,352 @@
+version: '3.8'
+
+services:
+  node1_1:
+    image: hyperledger/besu:25.6.0
+    container_name: shard1_1 
+    volumes:
+      - ./genesis.json:/config/genesis.json:ro
+      - ./data/node1_1:/data
+    ports:
+      - 8545:8545
+      - 8546:8546
+      - 30303:30303
+    networks:
+      besu-net:
+        ipv4_address: 10.10.0.2
+    command:
+      - --data-path=/data
+      - --genesis-file=/config/genesis.json
+      - --node-private-key-file=/data/key
+      - --rpc-http-enabled
+      - --rpc-http-api=ETH,NET,IBFT,WEB3
+      - --rpc-http-port=8545
+      - --rpc-ws-enabled
+      - --rpc-ws-port=8546
+      - --p2p-port=30303
+      - --host-allowlist=*
+      - --rpc-http-cors-origins=*
+      - --tx-pool-max-future-by-sender=100000
+      - --p2p-host=10.10.0.2
+      - --rpc-http-host=0.0.0.0
+      - --rpc-ws-host=0.0.0.0
+
+      
+  node1_2:
+    image: hyperledger/besu:25.6.0
+    container_name: shard1_2 
+    volumes:
+      - ./genesis.json:/config/genesis.json:ro
+      - ./data/node1_2:/data
+    ports:
+      - 8547:8545
+      - 8548:8546
+      - 30304:30304
+    networks:
+      besu-net:
+        ipv4_address: 10.10.0.3
+    command: 
+      - --data-path=/data
+      - --genesis-file=/config/genesis.json
+      - --node-private-key-file=/data/key
+      - --rpc-http-enabled
+      - --rpc-http-api=ETH,NET,IBFT
+      - --rpc-http-port=8545
+      - --rpc-ws-enabled
+      - --rpc-ws-port=8546
+      - --p2p-port=30304
+      - --bootnodes=enode://764aed7649219555292b9e3fc273a532b7d04af124a69c2ea91888d743be0e4c0fd4e8fe101db0570054bad8140f7c43f314ab6e89403bdb8bfa277e45a2feb9@10.10.0.2:30303
+      - --host-allowlist=*
+      - --tx-pool-max-future-by-sender=100000
+      - --p2p-host=10.10.0.3
+      - --rpc-http-host=0.0.0.0
+      - --rpc-ws-host=0.0.0.0
+      
+  node1_3:
+    image: hyperledger/besu:25.6.0
+    container_name: shard1_3 
+    volumes:
+      - ./genesis.json:/config/genesis.json:ro
+      - ./data/node1_3:/data
+    ports:
+      - 8549:8545
+      - 8550:8546
+      - 30305:30305
+    networks:
+      besu-net:
+        ipv4_address: 10.10.0.4
+    command: 
+      - --data-path=/data
+      - --genesis-file=/config/genesis.json
+      - --node-private-key-file=/data/key
+      - --rpc-http-enabled
+      - --rpc-http-api=ETH,NET,IBFT
+      - --rpc-http-port=8545
+      - --rpc-ws-enabled
+      - --rpc-ws-port=8546
+      - --p2p-port=30305
+      - --bootnodes=enode://764aed7649219555292b9e3fc273a532b7d04af124a69c2ea91888d743be0e4c0fd4e8fe101db0570054bad8140f7c43f314ab6e89403bdb8bfa277e45a2feb9@10.10.0.2:30303
+      - --host-allowlist=*
+      - --tx-pool-max-future-by-sender=100000
+      - --p2p-host=10.10.0.4
+      - --rpc-http-host=0.0.0.0
+      - --rpc-ws-host=0.0.0.0
+      
+  node1_4:
+    image: hyperledger/besu:25.6.0
+    container_name: shard1_4 
+    volumes:
+      - ./genesis.json:/config/genesis.json:ro
+      - ./data/node1_4:/data
+    ports:
+      - 8551:8545
+      - 8552:8546
+      - 30306:30306
+    networks:
+      besu-net:
+        ipv4_address: 10.10.0.5
+    command: 
+      - --data-path=/data
+      - --genesis-file=/config/genesis.json
+      - --node-private-key-file=/data/key
+      - --rpc-http-enabled
+      - --rpc-http-api=ETH,NET,IBFT
+      - --rpc-http-port=8545
+      - --rpc-ws-enabled
+      - --rpc-ws-port=8546
+      - --p2p-port=30306
+      - --bootnodes=enode://764aed7649219555292b9e3fc273a532b7d04af124a69c2ea91888d743be0e4c0fd4e8fe101db0570054bad8140f7c43f314ab6e89403bdb8bfa277e45a2feb9@10.10.0.2:30303
+      - --host-allowlist=*
+      - --tx-pool-max-future-by-sender=100000
+      - --p2p-host=10.10.0.5
+      - --rpc-http-host=0.0.0.0
+      - --rpc-ws-host=0.0.0.0
+
+  node2_1:
+    image: hyperledger/besu:25.6.0
+    container_name: shard2_1 
+    volumes:
+      - ./genesis.json:/config/genesis.json:ro
+      - ./data/node2_1:/data
+    ports:
+      - 8553:8545
+      - 8554:8546
+      - 30307:30307
+    networks:
+      besu-net:
+        ipv4_address: 10.10.0.6
+    command: 
+      - --data-path=/data
+      - --genesis-file=/config/genesis.json
+      - --node-private-key-file=/data/key
+      - --rpc-http-enabled
+      - --rpc-http-api=ETH,NET,IBFT
+      - --rpc-http-port=8545
+      - --rpc-ws-enabled
+      - --rpc-ws-port=8546
+      - --p2p-port=30307
+      - --host-allowlist=*
+      - --tx-pool-max-future-by-sender=100000
+      
+  node2_2:
+    image: hyperledger/besu:25.6.0
+    container_name: shard2_2 
+    volumes:
+      - ./genesis.json:/config/genesis.json:ro
+      - ./data/node2_2:/data
+    ports:
+      - 8555:8545
+      - 8556:8546
+      - 30308:30308
+    networks:
+      besu-net:
+        ipv4_address: 10.10.0.7
+    command: 
+      - --data-path=/data
+      - --genesis-file=/config/genesis.json
+      - --node-private-key-file=/data/key
+      - --rpc-http-enabled
+      - --rpc-http-api=ETH,NET,IBFT
+      - --rpc-http-port=8545
+      - --rpc-ws-enabled
+      - --rpc-ws-port=8546
+      - --p2p-port=30308
+      - --bootnodes=enode://764aed7649219555292b9e3fc273a532b7d04af124a69c2ea91888d743be0e4c0fd4e8fe101db0570054bad8140f7c43f314ab6e89403bdb8bfa277e45a2feb9@10.10.0.6:30307
+      - --host-allowlist=*
+      - --tx-pool-max-future-by-sender=100000
+      
+  node2_3:
+    image: hyperledger/besu:25.6.0
+    container_name: shard2_3 
+    volumes:
+      - ./genesis.json:/config/genesis.json:ro
+      - ./data/node2_3:/data
+    ports:
+      - 8557:8545
+      - 8558:8546
+      - 30309:30309
+    networks:
+      besu-net:
+        ipv4_address: 10.10.0.8
+    command: 
+      - --data-path=/data
+      - --genesis-file=/config/genesis.json
+      - --node-private-key-file=/data/key
+      - --rpc-http-enabled
+      - --rpc-http-api=ETH,NET,IBFT
+      - --rpc-http-port=8545
+      - --rpc-ws-enabled
+      - --rpc-ws-port=8546
+      - --p2p-port=30309
+      - --bootnodes=enode://764aed7649219555292b9e3fc273a532b7d04af124a69c2ea91888d743be0e4c0fd4e8fe101db0570054bad8140f7c43f314ab6e89403bdb8bfa277e45a2feb9@10.10.0.6:30307
+      - --host-allowlist=*
+      - --tx-pool-max-future-by-sender=100000
+      
+  node2_4:
+    image: hyperledger/besu:25.6.0
+    container_name: shard2_4 
+    volumes:
+      - ./genesis.json:/config/genesis.json:ro
+      - ./data/node2_4:/data
+    ports:
+      - 8559:8545
+      - 8560:8546
+      - 30310:30310
+    networks:
+      besu-net:
+        ipv4_address: 10.10.0.9
+    command: 
+      - --data-path=/data
+      - --genesis-file=/config/genesis.json
+      - --node-private-key-file=/data/key
+      - --rpc-http-enabled
+      - --rpc-http-api=ETH,NET,IBFT
+      - --rpc-http-port=8545
+      - --rpc-ws-enabled
+      - --rpc-ws-port=8546
+      - --p2p-port=30310
+      - --bootnodes=enode://764aed7649219555292b9e3fc273a532b7d04af124a69c2ea91888d743be0e4c0fd4e8fe101db0570054bad8140f7c43f314ab6e89403bdb8bfa277e45a2feb9@10.10.0.6:30307
+      - --host-allowlist=*
+      - --tx-pool-max-future-by-sender=100000
+
+  node3_1:
+    image: hyperledger/besu:25.6.0
+    container_name: shard3_1 
+    volumes:
+      - ./genesis.json:/config/genesis.json:ro
+      - ./data/node3_1:/data
+    ports:
+      - 8561:8545
+      - 8562:8546
+      - 30311:30311
+    networks:
+      besu-net:
+        ipv4_address: 10.10.0.10
+    command: 
+      - --data-path=/data
+      - --genesis-file=/config/genesis.json
+      - --node-private-key-file=/data/key
+      - --rpc-http-enabled
+      - --rpc-http-api=ETH,NET,IBFT
+      - --rpc-http-port=8545
+      - --rpc-ws-enabled
+      - --rpc-ws-port=8546
+      - --p2p-port=30311
+      - --host-allowlist=*
+      - --tx-pool-max-future-by-sender=100000
+      
+  node3_2:
+    image: hyperledger/besu:25.6.0
+    container_name: shard3_2 
+    volumes:
+      - ./genesis.json:/config/genesis.json:ro
+      - ./data/node3_2:/data
+    ports:
+      - 8563:8545
+      - 8564:8546
+      - 30312:30312
+    networks:
+      besu-net:
+        ipv4_address: 10.10.0.11
+    command: 
+      - --data-path=/data
+      - --genesis-file=/config/genesis.json
+      - --node-private-key-file=/data/key
+      - --rpc-http-enabled
+      - --rpc-http-api=ETH,NET,IBFT
+      - --rpc-http-port=8545
+      - --rpc-ws-enabled
+      - --rpc-ws-port=8546
+      - --p2p-port=30312
+      - --bootnodes=enode://764aed7649219555292b9e3fc273a532b7d04af124a69c2ea91888d743be0e4c0fd4e8fe101db0570054bad8140f7c43f314ab6e89403bdb8bfa277e45a2feb9@10.10.0.10:30311
+      - --host-allowlist=*
+      - --tx-pool-max-future-by-sender=100000
+      
+  node3_3:
+    image: hyperledger/besu:25.6.0
+    container_name: shard3_3 
+    volumes:
+      - ./genesis.json:/config/genesis.json:ro
+      - ./data/node3_3:/data
+    ports:
+      - 8565:8545
+      - 8566:8546
+      - 30313:30313
+    networks:
+      besu-net:
+        ipv4_address: 10.10.0.12
+    command: 
+      - --data-path=/data
+      - --genesis-file=/config/genesis.json
+      - --node-private-key-file=/data/key
+      - --rpc-http-enabled
+      - --rpc-http-api=ETH,NET,IBFT
+      - --rpc-http-port=8545
+      - --rpc-ws-enabled
+      - --rpc-ws-port=8546
+      - --p2p-port=30313
+      - --bootnodes=enode://764aed7649219555292b9e3fc273a532b7d04af124a69c2ea91888d743be0e4c0fd4e8fe101db0570054bad8140f7c43f314ab6e89403bdb8bfa277e45a2feb9@10.10.0.10:30311
+      - --host-allowlist=*
+      - --tx-pool-max-future-by-sender=100000
+      
+  node3_4:
+    image: hyperledger/besu:25.6.0
+    container_name: shard3_4 
+    volumes:
+      - ./genesis.json:/config/genesis.json:ro
+      - ./data/node3_4:/data
+    ports:
+      - 8567:8545
+      - 8568:8546
+      - 30314:30314
+    networks:
+      besu-net:
+        ipv4_address: 10.10.0.13
+    command: 
+      - --data-path=/data
+      - --genesis-file=/config/genesis.json
+      - --node-private-key-file=/data/key
+      - --rpc-http-enabled
+      - --rpc-http-api=ETH,NET,IBFT
+      - --rpc-http-port=8545
+      - --rpc-ws-enabled
+      - --rpc-ws-port=8546
+      - --p2p-port=30314
+      - --bootnodes=enode://764aed7649219555292b9e3fc273a532b7d04af124a69c2ea91888d743be0e4c0fd4e8fe101db0570054bad8140f7c43f314ab6e89403bdb8bfa277e45a2feb9@10.10.0.10:30311
+      - --host-allowlist=*
+      - --tx-pool-max-future-by-sender=100000
+
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: rabbitmq  
+    ports:
+      - 5672:5672
+      - 15672:15672
+
+networks:
+  besu-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.0.0/16
+          gateway: 10.10.0.1

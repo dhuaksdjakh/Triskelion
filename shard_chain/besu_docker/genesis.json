@@ -1,0 +1,40 @@
+{
+  "config" : {
+    "chainId" : 1337,
+    "shanghaiTime": 0,
+    "ibft2" : {
+      "blockperiodseconds" : 1,
+      "epochlength" : 30000,
+      "requesttimeoutseconds" : 5
+    }
+  },
+  "nonce" : "0x0",
+  "timestamp" : "0x58ee40ba",
+  "gasLimit" : "10000000",
+  "difficulty" : "0x1",
+  "mixHash" : "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+  "coinbase" : "0x0000000000000000000000000000000000000000",
+  "alloc" : {
+    "4a63e0981392659a415df8704455bd1e47fce000" : {
+      "privateKey" : "4f312cd5dbdae2836ed8d02f0554100740ef671a906d0962293bf5e72a7b555a",
+      "comment" : "private key and this comment are ignored.  In a real chain, the private key should NOT be stored",
+      "balance" : "90000000000000000000000000"
+    },
+    "c3f8f4116ed5d1445297492cf65fa1b209766dd9" : {
+      "privateKey" : "626c86184e95b1edcb940306b986a0232fc05d11010e05ed073bf362e830b113",
+      "comment" : "private key and this comment are ignored.  In a real chain, the private key should NOT be stored",
+      "balance" : "90000000000000000000000000"
+    },
+    "c5f6f748113cf7841f6fdfb0f40cc8b20d33998a" : {
+      "privateKey" : "f6eee2c5c25498ebef2a43093b9cb9d67e53f36a682af73eaf89bfa2b30aafab",
+      "comment" : "private key and this comment are ignored.  In a real chain, the private key should NOT be stored",
+      "balance" : "90000000000000000000000000"
+    },
+    "e9ac56fbca57bbd43be6a099c67a828716260f7c" : {
+      "privateKey" : "7d717cf4d324d534bebab3693d7c75d54624fbacc43db4733309001e08048b87",
+      "comment" : "private key and this comment are ignored.  In a real chain, the private key should NOT be stored",
+      "balance" : "90000000000000000000000000"
+    }
+  },
+  "extraData" : "0xf87ea00000000000000000000000000000000000000000000000000000000000000000f854944a63e0981392659a415df8704455bd1e47fce00094c3f8f4116ed5d1445297492cf65fa1b209766dd994c5f6f748113cf7841f6fdfb0f40cc8b20d33998a94e9ac56fbca57bbd43be6a099c67a828716260f7c808400000000c0"
+}
